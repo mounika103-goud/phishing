@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishGuard Firewall: ACCESS DENIED</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap');
+        
+        body {
+            background-color: #0c0a09;
+            color: #f8fafc;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+            background-image: radial-gradient(circle at center, #450a0a 0%, #0c0a09 60%);
+        }
+
+        .container {
+            text-align: center;
+            max-width: 800px;
+            padding: 40px;
+            background: rgba(20, 10, 10, 0.8);
+            border: 1px solid #7f1d1d;
+            border-radius: 16px;
+            box-shadow: 0 0 50px rgba(185, 28, 28, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); filter: drop-shadow(0 0 10px #dc2626); }
+            50% { transform: scale(1.1); filter: drop-shadow(0 0 30px #ef4444); }
+            100% { transform: scale(1); filter: drop-shadow(0 0 10px #dc2626); }
+        }
+
+        h1 {
+            color: #ef4444;
+            font-size: 48px;
+            line-height: 1.1;
+            margin: 0 0 10px 0;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: #fca5a5;
+            margin-bottom: 40px;
+        }
+
+        .details-box {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid #450a0a;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: left;
+            margin-bottom: 30px;
+        }
+
+        .detail-row {
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+        .detail-row:last-child { margin-bottom: 0; }
+        .label { color: #94a3b8; font-weight: bold; width: 120px; display: inline-block; }
+        .value { color: #f8fafc; word-break: break-all; }
+        .score { font-weight: 900; color: #ef4444; font-size: 18px; }
+
+        .btn {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: #b91c1c;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(220, 38, 38, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #475569;
+            color: #94a3b8;
+            margin-left: 10px;
+        }
+
+        .btn-outline:hover {
+            background: rgba(71, 85, 105, 0.2);
+            box-shadow: none;
+            color: white;
+            border-color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="icon">⛔</div>
+        <h1>Access Blocked</h1>
+        <div class="subtitle">PhishGuard AI Firewall intercepted a critical threat.</div>
+
+        <div class="details-box">
+            <div class="detail-row">
+                <span class="label">Target URL:</span>
+                <span class="value" id="target-url">Loading...</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">Risk Score:</span>
+                <span class="value score" id="risk-score">--%</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">AI Verdict:</span>
+                <span class="value" id="verdict" style="color: #ef4444; font-weight: bold;">--</span>
+            </div>
+            <div class="detail-row">
+                <span class="label">Reason:</span>
+                <span class="value">The Machine Learning engine identified high-confidence phishing patterns matching known credentials harvesting operations.</span>
+            </div>
+        </div>
+
+        <button class="btn" onclick="window.close()">Close Tab Safely</button>
+        <a href="#" id="proceed-anyway" class="btn btn-outline" title="Advanced User Bypass">Proceed anyway (Dangerous)</a>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const target = urlParams.get('target');
+        const score = urlParams.get('score');
+        const verdict = urlParams.get('verdict');
+
+        if(target) {
+            document.getElementById('target-url').innerText = target;
+            document.getElementById('proceed-anyway').href = target;
+        }
+        if(score) document.getElementById('risk-score').innerText = score + '%';
+        if(verdict) document.getElementById('verdict').innerText = verdict;
+    </script>
+</body>
+</html>

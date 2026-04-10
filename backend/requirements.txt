@@ -1,0 +1,10 @@
+Django>=4.2,<5.0
+djangorestframework
+djangorestframework-simplejwt
+django-cors-headers
+scikit-learn
+joblib
+psycopg2-binary
+psycopg2
+numpy
+pandas

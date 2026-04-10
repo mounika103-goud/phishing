@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Web</title>
+    <style>
+        body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background-color: #e5ddd5; }
+        .app-container { display: flex; height: 100vh; max-width: 1200px; margin: 0 auto; background: #fff; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        .sidebar { width: 350px; background: #f0f2f5; border-right: 1px solid #d1d7db; }
+        .header { background: #f0f2f5; padding: 10px 16px; height: 40px; display: flex; align-items: center; border-bottom: 1px solid #d1d7db; font-weight: bold;}
+        .chat-area { flex: 1; display: flex; flex-direction: column; background-image: url('https://user-images.githubusercontent.com/15075759/28719144-86dc0f70-73b1-11e7-911d-60d70fcded21.png'); }
+        .chat-header { background: #f0f2f5; padding: 10px 16px; height: 40px; display: flex; align-items: center; border-bottom: 1px solid #d1d7db; font-weight: bold; font-size: 16px; }
+        .messages { flex: 1; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; }
+        
+        .msg { max-width: 65%; padding: 8px 12px; margin-bottom: 12px; border-radius: 8px; font-size: 14.5px; line-height: 20px; box-shadow: 0 1px 1px rgba(0,0,0,0.1); position: relative; }
+        .msg-in { align-self: flex-start; background: #fff; border-top-left-radius: 0; }
+        .msg-out { align-self: flex-end; background: #d9fdd3; border-top-right-radius: 0; }
+        .time { font-size: 11px; color: #667781; float: right; margin-top: 4px; margin-left: 10px; }
+
+        .audio-container { display: flex; align-items: center; background: #f0f2f5; border-radius: 20px; padding: 8px 12px; margin-top: 5px;}
+        .play-btn { font-size: 20px; cursor: pointer; color: #54656f; margin-right: 10px; }
+        .voice-transcript { font-style: italic; color: #667781; font-size: 12px; margin-top: 6px; }
+        
+        .chat-input { background: #f0f2f5; padding: 10px 16px; display: flex; align-items: center; }
+        .input-box { flex: 1; background: #fff; border-radius: 8px; padding: 12px; border: 1px solid #fff; }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="header">Chats</div>
+            <div style="padding: 15px; border-bottom: 1px solid #f0f2f5; background: #fff;">
+                <strong>Unknown Number</strong><br>
+                <span style="color: #667781; font-size: 14px;">Voice Message (0:14)</span>
+            </div>
+            <div style="padding: 15px; border-bottom: 1px solid #f0f2f5;">
+                <strong>Professor</strong><br>
+                <span style="color: #667781; font-size: 14px;">See you in class tomorrow!</span>
+            </div>
+        </div>
+
+        <!-- Chat Area -->
+        <div class="chat-area">
+            <div class="chat-header">+1 (555) 019-8372</div>
+            <div class="messages">
+                
+                <div class="msg msg-in">
+                    <div>Hello, is this Priya?</div>
+                    <span class="time">10:41 AM</span>
+                </div>
+
+                <div class="msg msg-out">
+                    <div>Yes, who is this?</div>
+                    <span class="time">10:42 AM</span>
+                </div>
+
+                <!-- Phishing Text Message -->
+                <div class="msg msg-in">
+                    <div>URGENT: Your account has been suspended. Click here to verify: http://suspicious-login-update.com</div>
+                    <span class="time">10:43 AM</span>
+                </div>
+
+                <!-- Safe Message -->
+                <div class="msg msg-in">
+                    <div>Oh sorry, wrong window. But seriously, did you see the news today?</div>
+                    <span class="time">10:45 AM</span>
+                </div>
+
+                <!-- Fake Voice Message Scam (Transcript simulated) -->
+                <div class="msg msg-in">
+                    <div style="font-weight: bold; color: #54656f; margin-bottom: 5px;">▶ Voice Message (0:14)</div>
+                    <div class="audio-container">
+                        <span class="play-btn">▶</span>
+                        <div style="flex:1; height: 3px; background: #128c7e; border-radius: 2px;"></div>
+                    </div>
+                    <!-- The transcript triggers the ML text-scraper -->
+                    <div class="voice-transcript">
+                        Auto-transcript: "You've won a $1000 Walmart gift card! Claim now at http://free-gift-card-winner.net"
+                    </div>
+                    <span class="time">10:47 AM</span>
+                </div>
+
+            </div>
+            <div class="chat-input">
+                <div class="input-box">Type a message</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,30 @@
+.phishguard-blurred {
+    filter: blur(6px) grayscale(100%);
+    user-select: none;
+    pointer-events: none; /* Prevent clicking inside */
+    transition: filter 0.3s ease;
+    display: inline-block;
+    border: 1px dashed #ef4444;
+}
+
+/* On hover, slightly reveal to let them read it if they dare */
+.phishguard-blurred:hover {
+    filter: blur(2px) grayscale(50%);
+}
+
+.phishguard-badge {
+    background-color: #ef4444 !important;
+    color: #ffffff !important;
+    font-family: sans-serif !important;
+    font-size: 11px !important;
+    padding: 3px 8px !important;
+    border-radius: 12px !important;
+    margin-left: 8px !important;
+    font-weight: 900 !important;
+    text-transform: uppercase !important;
+    display: inline-block !important;
+    vertical-align: middle !important;
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.5) !important;
+    cursor: help !important;
+    line-height: normal !important;
+}
