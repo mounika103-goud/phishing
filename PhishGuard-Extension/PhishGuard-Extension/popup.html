@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PhishGuard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ── HEADER ─────────────────────────────── -->
+  <div class="header">
+    <div class="logo">
+      <span class="shield-icon">🛡</span>
+      <span class="logo-text">PhishGuard</span>
+    </div>
+    <div class="version">v2.0</div>
+  </div>
+
+  <!-- ── SCANNING STATE ─────────────────────── -->
+  <div id="scanning-state" class="state-card neutral" style="display:none;">
+    <div class="spinner"></div>
+    <div class="state-title">Scanning...</div>
+    <div class="state-sub">Analyzing with 5-layer AI detection</div>
+  </div>
+
+  <!-- ── RESULT CARD ───────────────────────── -->
+  <div id="result-card" style="display:none;">
+
+    <!-- Verdict -->
+    <div id="verdict-card" class="state-card">
+      <div id="verdict-icon" class="verdict-icon"></div>
+      <div id="verdict-text" class="verdict-text"></div>
+      <div id="verdict-sub" class="verdict-sub"></div>
+
+      <!-- Stats row -->
+      <div class="stats-row">
+        <div class="stat-box">
+          <div id="stat-confidence" class="stat-value">--</div>
+          <div class="stat-label">Confidence</div>
+        </div>
+        <div class="stat-box">
+          <div id="stat-risk" class="stat-value">--</div>
+          <div class="stat-label">Risk Level</div>
+        </div>
+        <div class="stat-box">
+          <div id="stat-source" class="stat-value">--</div>
+          <div class="stat-label">Detection</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- URL display -->
+    <div class="url-box">
+      <div class="url-label">Scanned URL</div>
+      <div id="url-text" class="url-text"></div>
+    </div>
+
+    <!-- Threats found -->
+    <div id="threats-section" style="display:none;">
+      <div class="section-title">Threats Detected</div>
+      <div id="threats-list" class="threats-list"></div>
+    </div>
+
+    <!-- Layer cards -->
+    <div id="layers-section" style="display:none;">
+      <div class="section-title">5-Layer Analysis</div>
+      <div id="layers-grid" class="layers-grid"></div>
+    </div>
+
+  </div>
+
+  <!-- ── NO RESULT STATE ───────────────────── -->
+  <div id="no-result" class="state-card neutral" style="display:none;">
+    <div style="font-size:32px;margin-bottom:8px;">🌐</div>
+    <div class="state-title">No scan yet</div>
+    <div class="state-sub">Navigate to a website to scan it</div>
+  </div>
+
+  <!-- ── TEST NOTIFICATION BUTTON ────────────── -->
+  <div id="test-section" style="padding: 12px 16px; border-top: 1px solid #333; text-align: center;">
+    <button id="test-notification-btn" style="
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      width: 100%;
+    ">🧪 Test Notification</button>
+  </div>
+
+  <!-- ── FOOTER ─────────────────────────────── -->
+  <div class="footer">
+    <a id="open-app" href="https://threat-sense-zen.lovable.app" target="_blank" class="open-btn">
+      Open PhishGuard App ↗
+    </a>
+    <div class="footer-text">Powered by PhishGuard AI • 97.06% Accuracy</div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

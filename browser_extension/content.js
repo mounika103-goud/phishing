@@ -1,4 +1,5 @@
 const API_URL = "http://127.0.0.1:8000/api/scan/";
+// Anti-Gravity Content Script
 
 let cache = {};
 
@@ -28,21 +29,28 @@ async function scanTextElement(element) {
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify({ text: text, scan_type: "SMS" }) // SMS type uses same NLP model for short text
+            body: JSON.stringify({ text: text, scan_type: "TEXT" }) // TEXT type uses same NLP model for short text
         });
 
         const result = await response.json();
         
         if (result.risk_score > 75) {
             // Apply visual quarantine
-            element.classList.add('phishguard-blurred');
-            element.title = "Blocked by PhishGuard AI: High Confidence Scam/Phishing Content";
+            element.classList.add('antigravity-blurred');
+            element.title = "Blocked by Anti-Gravity AI: High Confidence Scam/Phishing Content";
+            
+            // If it's a global body scan that failed, redirect instantly
+            if (element.tagName && element.tagName.toLowerCase() === 'body') {
+                const blockUrl = chrome.runtime.getURL("block_page.html");
+                window.location.href = `${blockUrl}?score=${result.risk_score}&reason=High Risk Phishing Content Detected`;
+                return;
+            }
             
             // Inject Warning Badge next to the element or append inside
             const badge = document.createElement('span');
-            badge.className = 'phishguard-badge';
+            badge.className = 'antigravity-badge';
             badge.innerText = `Threat Blocked (${result.risk_score}%)`;
-            badge.title = result.findings.map(f => f.message).join(" | ");
+            badge.title = result.findings ? Object.keys(result.findings).join(", ") : "";
             
             // Insert badge right after the element if possible
             if (element.parentNode) {
@@ -51,7 +59,7 @@ async function scanTextElement(element) {
         }
         cache[cacheKey] = 'done';
     } catch (error) {
-        console.warn("[PhishGuard Content Script] Backend unavailable.", error);
+        console.warn("[Anti-Gravity Content Script] Backend unavailable.", error);
         cache[cacheKey] = 'done'; // prevent retry loop
     }
 }
@@ -60,6 +68,9 @@ async function scanTextElement(element) {
 function scrubPage() {
     // Broaden target to include standard divs which Gmail and WhatsApp Web heavily use
     const targets = document.querySelectorAll('p, h1, h2, h3, li, blockquote, div[dir="auto"], span[dir="auto"], div.ii.gt, div[data-message-id], td, div');
+
+    // Also do a full PAGE scan in the background based on the entire body
+    scanTextElement(document.body);
     
     targets.forEach(el => {
         // We ensure it has enough text, and doesn't have too many child elements (meaning it's not a root container)
@@ -76,7 +87,7 @@ function scrubPage() {
 setTimeout(() => {
     chrome.storage.local.get("isEnabled", (data) => {
         if (data.isEnabled !== false) {
-            console.log("[PhishGuard] Sweeping DOM for threats...");
+            console.log("[Anti-Gravity] Sweeping DOM for threats...");
             scrubPage();
         }
     });

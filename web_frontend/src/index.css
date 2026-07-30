@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ag-dark: #0f172a;
+  --color-ag-cyan: #38bdf8;
+  --color-ag-red: #ef4444;
+  --color-ag-panel: #1e293b;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-ag-dark);
+    color: #f8fafc;
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.glass-panel {
+  background-color: var(--color-ag-panel);
+  border-radius: 1rem;
+  border: 1px solid #334155;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.2), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  transition: all 0.2s ease-in-out;
+}

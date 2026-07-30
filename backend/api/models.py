@@ -19,7 +19,10 @@ class User(AbstractUser):
 class ScanHistory(models.Model):
     SCAN_TYPES = (
         ('URL', 'URL'),
-        ('SMS', 'SMS'),
+        ('TEXT', 'TEXT'),
+        ('CALL', 'CALL'),
+        ('AUDIO', 'AUDIO'),
+        ('VIDEO', 'VIDEO'),
     )
 
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='scans')

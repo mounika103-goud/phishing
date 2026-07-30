@@ -18,7 +18,7 @@ chrome.webNavigation.onBeforeNavigate.addListener(async (details) => {
     return;
   }
 
-  // Check if PhishGuard is enabled (defaults to true)
+  // Check if Anti-Gravity is enabled (defaults to true)
   const { isEnabled = true } = await chrome.storage.local.get("isEnabled");
   if (!isEnabled) return;
 
@@ -26,7 +26,7 @@ chrome.webNavigation.onBeforeNavigate.addListener(async (details) => {
     // Return cached result if we just scanned it to prevent loop
     if (cache[url] && cache[url] === 'safe') return;
 
-    // Ping the PhishGuard Django AI Backend
+    // Ping the Anti-Gravity Django AI Backend
     const response = await fetch(API_URL, {
       method: "POST",
       headers: {
@@ -36,7 +36,7 @@ chrome.webNavigation.onBeforeNavigate.addListener(async (details) => {
     });
 
     const result = await response.json();
-    console.log(`[PhishGuard] Scanned ${url} -> Risk: ${result.risk_score}%`);
+    console.log(`[Anti-Gravity] Scanned ${url} -> Risk: ${result.risk_score}%`);
 
     if (result.risk_score > 75) {
       // It's a highly malicious URL. Execute absolute block via redirect.
@@ -53,6 +53,6 @@ chrome.webNavigation.onBeforeNavigate.addListener(async (details) => {
     }
 
   } catch (error) {
-    console.error("[PhishGuard] Backend Unreachable:", error);
+    console.error("[Anti-Gravity] Backend Unreachable:", error);
   }
 });
